@@ -2,16 +2,16 @@
 
 # Soonjae Kwoun (JetProc)
 
-### Frontend Engineer / Product Builder
+### Product Engineer / Frontend Engineer
 
-우아한테크코스 8기 프론트엔드 크루
+우아한테크코스 8기 프론트엔드 (2026.02–2026.12)
 
 <br />
 
 </div>
 
-제가 만든 기능이 실제로 어떻게 쓰이는지 궁금해하는 프론트엔드 개발자입니다.  
-무엇을 만들지 함께 고민하고, 사용자에게 내보낸 뒤의 반응을 살피며 다음 개선을 이어갑니다.
+불편을 보면 직접 만들어 해결하고, 출시 뒤 행동 데이터와 운영 관측으로 끝까지 확인하는 개발자입니다.  
+문제를 정의해 팀과 우선순위를 조율하며, AI에게 위임한 작업도 코드 대조와 회귀 테스트, 운영 로그로 끝까지 검증합니다.
 
 ---
 
@@ -19,49 +19,39 @@
 
 | 기간 | 소속 | 활동 |
 | --- | --- | --- |
-| 2026.02–현재 | 우아한테크코스 | 8기 프론트엔드 크루 |
-| 2024.06–2026.01 | 국방통합데이터센터 | 보안관제 |
+| 2026.02–2026.12 | 우아한테크코스 | 8기 프론트엔드 |
+| 2024.06–2026.01 | 국방통합데이터센터 | 보안관제 (병역 복무) |
 | 2023.07–2024.01 | StageUs | Web Frontend 16기 |
-| 2022–현재 | 인하대학교 공과대학 | 정보통신공학과 |
-| 2019–2021 | 한국디지털미디어고등학교 | 18기 웹프로그래밍과 |
+| 2022–현재 | 인하대학교 공과대학 | 정보통신공학과 (휴학) |
+| 2019–2022 | 한국디지털미디어고등학교 | 18기 웹프로그래밍과 (졸업) |
 
 ---
 
 ## Core Skills
 
-### Frontend
+### Web / Product
 
 <p>
   <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" />
   <img src="https://img.shields.io/badge/React-20232A?style=flat-square&amp;logo=react&amp;logoColor=61DAFB" alt="React" />
   <img src="https://img.shields.io/badge/Next.js-000000?style=flat-square&amp;logo=nextdotjs&amp;logoColor=white" alt="Next.js" />
   <img src="https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&amp;logo=reactquery&amp;logoColor=white" alt="TanStack Query" />
-  <img src="https://img.shields.io/badge/PWA-5A0FC8?style=flat-square&amp;logo=pwa&amp;logoColor=white" alt="PWA" />
-  <img src="https://img.shields.io/badge/Chrome_Extension-4285F4?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Chrome Extension" />
+</p>
+
+### Analytics / Observability / AI
+
+<p>
+  <img src="https://img.shields.io/badge/PostHog-F54E00?style=flat-square&amp;logo=posthog&amp;logoColor=white" alt="PostHog" />
+  <img src="https://img.shields.io/badge/Sentry-362D59?style=flat-square&amp;logo=sentry&amp;logoColor=white" alt="Sentry" />
+  <img src="https://img.shields.io/badge/MCP-111827?style=flat-square" alt="MCP" />
 </p>
 
 ### Testing / CI
 
 <p>
   <img src="https://img.shields.io/badge/Vitest-6E9F18?style=flat-square&amp;logo=vitest&amp;logoColor=white" alt="Vitest" />
-  <img src="https://img.shields.io/badge/React_Testing_Library-E33332?style=flat-square&amp;logo=testinglibrary&amp;logoColor=white" alt="React Testing Library" />
-  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square" alt="Playwright" />
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&amp;logo=playwright&amp;logoColor=white" alt="Playwright" />
   <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&amp;logo=githubactions&amp;logoColor=white" alt="GitHub Actions" />
-</p>
-
-### Product / Operations
-
-<p>
-  <img src="https://img.shields.io/badge/PostHog-F54E00?style=flat-square&amp;logo=posthog&amp;logoColor=white" alt="PostHog" />
-  <img src="https://img.shields.io/badge/AWS_EC2-FF9900?style=flat-square" alt="AWS EC2" />
-  <img src="https://img.shields.io/badge/AWS_S3-569A31?style=flat-square" alt="AWS S3" />
-</p>
-
-### Currently Learning
-
-<p>
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&amp;logo=typescript&amp;logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/AI_Agents-412991?style=flat-square" alt="AI Agents" />
 </p>
 
 ---
@@ -70,11 +60,15 @@
 
 ### Rilog.
 
-> 개인 블로그와 팀 블로그 **Co-log**를 함께 운영하는 기록 서비스
+> 개인의 배움과 팀의 경험을 기록하고 공유하는 블로그 서비스
 
-우아한테크코스 팀 프로젝트에서 프론트엔드 개발에 참여하고 있습니다.
+- **운영 지표** (2026.12 기준): 누적 조회 17,412회 | 누적 방문자 5,401명 | MAU 3,015명 | 활성 독자 1,085명(36.0%)
+- **제품 문제 정의 및 탐색 UI**: 글 제목 데이터 기반 챕터/시리즈 우선순위 제안, Next.js 프로필 분류 탐색 및 URL ID 상태/폴백 구현, 패치노트 인지 보완 ([PR #419](https://github.com/woowacourse-teams/2026-rilog/pull/419))
+- **AI 지표 운영 자동화**: 집계 조건을 서버 코드에 고정한 Rilog 전용 모니터링 MCP 및 Cloudflare Workers 크론 기반 데일리 Slack 보고 에이전트 '로그리' 구축 및 팀 공유
+- **근본 원인 해결 및 계측**: 신규 가입 직후 접근 제한 모달 상태 분리 및 회귀 검증 ([PR #546](https://github.com/woowacourse-teams/2026-rilog/pull/546)) | 스크롤/가시 체류 독립 수집 읽기 계측 재설계 ([PR #692](https://github.com/woowacourse-teams/2026-rilog/pull/692))
+- **단말 성능 및 인프라**: 오프라인 단말기 화면 기획 및 WebView JS 힙 92% 절감 | 운영 서버 EC2 이전 복구 검증 및 FE CI 품질 게이트 병렬화 ([PR #855](https://github.com/woowacourse-teams/2026-rilog/pull/855))
 
-[Repository](https://github.com/woowacourse-teams/2026-rilog) / [My pull requests](https://github.com/woowacourse-teams/2026-rilog/pulls?q=is%3Apr+author%3AJetProc)
+[Live Service](https://www.rilog.kr/feeds) / [Repository](https://github.com/woowacourse-teams/2026-rilog) / [My pull requests](https://github.com/woowacourse-teams/2026-rilog/pulls?q=is%3Apr+author%3AJetProc)
 
 ---
 
@@ -105,9 +99,9 @@
 <a href="mailto:soonjae8297@gmail.com">
   <img src="https://img.shields.io/badge/Email-soonjae8297%40gmail.com-EA4335?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Email" />
 </a>
-<a href="https://www.linkedin.com/in/%EC%88%9C%EC%9E%AC-%EA%B6%8C-3a09b338b/">
-  <img src="https://img.shields.io/badge/LinkedIn-Soonjae%20Kwoun-0A66C2?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn" />
+<a href="https://www.linkedin.com/in/soonjae-kwoun/">
+  <img src="https://img.shields.io/badge/LinkedIn-soonjae--kwoun-0A66C2?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn" />
 </a>
-<a href="https://jetproc.tistory.com/">
-  <img src="https://img.shields.io/badge/Blog-jetproc.tistory.com-000000?style=flat-square&amp;logo=tistory&amp;logoColor=white" alt="Blog" />
+<a href="https://www.rilog.kr/@jetproc">
+  <img src="https://img.shields.io/badge/Blog-rilog.kr%2F%40jetproc-0F172A?style=flat-square" alt="Blog" />
 </a>
