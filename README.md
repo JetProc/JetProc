@@ -7,7 +7,7 @@
 
 <a href="https://www.rilog.kr/feeds"><img src="assets/rilog-card.svg" width="100%" alt="Rilog. 배움과 팀의 경험을 기록하고 공유하는 블로그 서비스. 2026.12 기준 누적 조회 17,412, 누적 방문자 5,401, MAU 3,015"></a>
 
-## Open Source
+## Open Source Contributions
 
 <!-- merged-contributions:start -->
 <p align="center">
