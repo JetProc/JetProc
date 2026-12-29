@@ -5,19 +5,20 @@ import json
 import os
 import re
 import sys
+from html import escape
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import profile_art as art
+
 API_ROOT = "https://api.github.com"
 START_MARKER = "<!-- merged-contributions:start -->"
 END_MARKER = "<!-- merged-contributions:end -->"
-GROUPS = (
-    ("code", "Code Contributions"),
-    ("docs", "Documentation / Community"),
-)
+PROFILE = {"word": "JETPROC", "name": "Soonjae Kwoun", "role": "Product / Frontend Engineer"}
 
 # Reviewed classifications are explicit: a repository can contain both code and docs PRs.
 # Open PRs in this catalog are NOT published until the API confirms merged_at.
@@ -186,6 +187,7 @@ def normalize_pull_requests(
             "number": str(details.get("number") or item.get("number") or ""),
             "title": details.get("title") or item.get("title") or "Merged pull request",
             "url": url, "category": category, "summary": summary,
+            "stars": repo.get("stargazers_count") or 0, "avatar": (repo.get("owner") or {}).get("avatar_url") or "",
         })
     rows.sort(key=lambda row: (row["merged_at"], row["url"]), reverse=True)
     return rows[:max_items]
@@ -197,26 +199,72 @@ def escape_markdown(value: str) -> str:
             .replace("\r", " ").replace("\n", " ").strip())
 
 
-def render_rows(rows: list[dict[str, str]]) -> str:
-    sections = []
-    for category, title in GROUPS:
-        lines = [f"### {title}", ""]
-        group = [row for row in rows if row["category"] == category]
-        # Keep each repository together, ordered by its most recent merge.
-        repos = list(dict.fromkeys(row["repo"] for row in group))
-        group.sort(key=lambda row: repos.index(row["repo"]))
-        if not group:
-            lines.append("_병합이 확인된 기여가 없습니다._")
-        else:
-            lines.extend(["| 저장소 | 기여 내용 | PR |", "|:---|:---|:---|"])
-            for row in group:
-                lines.append(
-                    f"| [{escape_markdown(row['repo'])}]({row['repo_url']}) | "
-                    f"{escape_markdown(row['summary'])} | "
-                    f"[#{escape_markdown(row['number'])}]({row['url']}) |"
-                )
-        sections.append("\n".join(lines))
-    return "\n\n".join(sections)
+def group_by_repo(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    repos: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        repo = repos.setdefault(row["repo"], {
+            "name": row["repo"], "url": row["repo_url"], "stars": row["stars"], "avatar": row["avatar"],
+            "categories": [], "rows": [],
+        })
+        repo["categories"].append(row["category"])
+        repo["rows"].append(row)
+    return sorted(repos.values(), key=lambda repo: (-repo["stars"], repo["name"]))
+
+
+def asset_name(repo_name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", repo_name.lower()).strip("-")
+
+
+def picture(name: str, alt: str, width: str) -> str:
+    return (f'<picture><source media="(prefers-color-scheme: dark)" srcset="assets/{name}-dark.svg">'
+            f'<img src="assets/{name}-light.svg" width="{width}" alt="{escape(alt)}"></picture>')
+
+
+def render_rows(rows: list[dict[str, Any]], username: str = "JetProc") -> str:
+    repos = group_by_repo(rows)
+    lines = []
+    for index, row in enumerate(art.logo_rows(repos)):
+        # Just under 25% / 20% so rounding never wraps the last logo.
+        width = "19.9%" if index else "24.9%"
+        lines.append("".join(
+            f'<a href="{repo["url"]}/pulls?q=is%3Apr+is%3Amerged+author%3A{username}">'
+            + picture("oss-" + asset_name(repo["name"]), f'{repo["name"]}, 스타 {art.format_stars(repo["stars"])}, 병합된 PR {len(repo["rows"])}개', width)
+            + "</a>" for repo, _ in row))
+    table = ["| 저장소 | 기여 내용 |", "|:---|:---|"]
+    for repo in repos:
+        items = "<br>".join(
+            f'{"문서: " if row["category"] == "docs" else ""}{escape_markdown(row["summary"])} [#{row["number"]}]({row["url"]})'
+            for row in repo["rows"])
+        table.append(f'| [{escape_markdown(repo["name"])}]({repo["url"]})<br><sub>★ {art.format_stars(repo["stars"])}</sub> | {items} |')
+    return ('<p align="center">\n' + "<br>\n".join(lines) + "\n</p>\n\n<details>\n"
+            f"<summary>PR {len(rows)}개 모두 보기</summary>\n<br>\n\n" + "\n".join(table) + "\n\n</details>")
+
+
+def fetch_bytes(url: str) -> bytes:
+    if not url.startswith(("https://github.com/", "https://avatars.githubusercontent.com/")):
+        raise RuntimeError("Refusing an unexpected asset URL.")
+    try:
+        with urlopen(Request(url, headers={"User-Agent": "JetProc-profile-readme-updater"}), timeout=20) as response:
+            return response.read()
+    except (HTTPError, URLError) as error:
+        raise RuntimeError(f"Asset request failed: {error}") from error
+
+
+def build_assets(rows: list[dict[str, Any]], username: str, assets: Path) -> dict[Path, str]:
+    """Return every generated SVG so nothing is written unless all of them could be drawn."""
+    total, days = art.parse_contributions(fetch_bytes(f"https://github.com/users/{username}/contributions").decode("utf-8"))
+    files = {assets / f"header-{theme}.svg": art.contribution_lettering(total, days, theme=theme, **PROFILE) for theme in art.THEMES}
+    for index, row in enumerate(art.logo_rows(group_by_repo(rows))):
+        height = art.row_height(row)
+        for repo, offset in row:
+            cached = assets / "avatars" / asset_name(repo["name"].split("/")[0])
+            if not cached.exists():
+                cached.parent.mkdir(parents=True, exist_ok=True)
+                cached.write_bytes(fetch_bytes(repo["avatar"] + ("&" if "?" in repo["avatar"] else "?") + "s=160"))
+            for theme in art.THEMES:
+                files[assets / f'oss-{asset_name(repo["name"])}-{theme}.svg'] = art.repository_logo(
+                    repo, offset, 169 if index else 211, height, cached.read_bytes(), theme)
+    return files
 
 
 def replace_marker_block(readme: str, rendered: str) -> str:
@@ -247,7 +295,9 @@ def main() -> int:
     rows = normalize_pull_requests(items, username, excluded_owners, max_items, token, excluded_repos)
     if not rows:
         raise RuntimeError("No verified categorized contributions; preserving README.")
-    updated = replace_marker_block(readme, render_rows(rows))
+    updated = replace_marker_block(readme, render_rows(rows, username))
+    for file, content in build_assets(rows, username, path.parent / "assets").items():
+        file.write_text(content, encoding="utf-8")
     if updated != readme:
         path.write_text(updated, encoding="utf-8")
     print(f"Verified {len(rows)} merged contribution(s) in {path}.")

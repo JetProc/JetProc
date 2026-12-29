@@ -30,13 +30,13 @@ jobs:
 
       - name: Commit & push if changed
         run: |
-          if git diff --quiet -- README.md; then
+          git add README.md assets
+          if git diff --cached --quiet; then
             echo "No merged contribution updates."
             exit 0
           fi
 
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add README.md
           git commit -m "Update merged open-source contributions"
           git push

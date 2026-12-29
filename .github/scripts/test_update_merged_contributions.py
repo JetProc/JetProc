@@ -19,7 +19,8 @@ def detail(url=CODE_URL, merged=True):
         "html_url": url, "number": int(number), "title": "Synthetic fixture",
         "merged_at": "2026-01-01T00:00:00Z" if merged else None,
         "user": {"login": "JetProc"},
-        "base": {"repo": {"full_name": repo, "html_url": f"https://github.com/{repo}", "private": False, "archived": False}},
+        "base": {"repo": {"full_name": repo, "html_url": f"https://github.com/{repo}", "private": False, "archived": False,
+                          "stargazers_count": 363, "owner": {"avatar_url": "https://avatars.githubusercontent.com/u/1?v=4"}}},
     }
 
 
@@ -32,15 +33,12 @@ class ContributionsTests(unittest.TestCase):
     def test_catalog_categories_are_valid(self):
         self.assertEqual({category for category, _ in m.CONTRIBUTIONS.values()}, {"code", "docs"})
 
-    def test_two_groups(self):
+    def test_every_contribution_is_listed(self):
         rendered = m.render_rows(normalize([detail(), detail(DOC_URL)]))
-        self.assertIn("### Code Contributions", rendered)
-        self.assertIn("### Documentation / Community", rendered)
-        code, docs = rendered.split("### Documentation / Community")
-        self.assertIn(CODE_URL, code)
-        self.assertNotIn(DOC_URL, code)
-        self.assertIn(DOC_URL, docs)
-        self.assertNotIn(CODE_URL, docs)
+        self.assertIn("PR 2개 모두 보기", rendered)
+        code, docs = (next(line for line in rendered.splitlines() if f"]({url})" in line) for url in (CODE_URL, DOC_URL))
+        self.assertNotIn("문서: ", code)
+        self.assertIn("문서: ", docs)
 
     def test_open_pr_is_not_a_merged_contribution(self):
         self.assertEqual(normalize([detail(merged=False)]), [])
@@ -83,20 +81,34 @@ class ContributionsTests(unittest.TestCase):
         newer["merged_at"] = "2026-02-01T00:00:00Z"
         self.assertEqual(normalize([older, newer], limit=1)[0]["url"], DOC_URL)
 
-    def test_same_repo_rows_stay_together(self):
-        first = detail("https://github.com/akan-team/akanjs/pull/16")
-        between = detail()
-        last = detail("https://github.com/akan-team/akanjs/pull/15")
-        first["merged_at"], between["merged_at"], last["merged_at"] = (
-            "2026-03-01T00:00:00Z", "2026-02-01T00:00:00Z", "2026-01-01T00:00:00Z")
-        rendered = m.render_rows(normalize([last, between, first]))
-        positions = [rendered.index(value["html_url"]) for value in (first, last, between)]
-        self.assertEqual(positions, sorted(positions))
+    def test_same_repo_shares_one_logo(self):
+        urls = [f"https://github.com/akan-team/akanjs/pull/{n}" for n in (15, 16)]
+        rows = normalize([detail(url) for url in urls])
+        self.assertEqual(m.render_rows(rows).count("<picture>"), 1)
+        self.assertEqual(m.group_by_repo(rows)[0]["categories"], ["code", "code"])
 
-    def test_empty_group_label_not_dropped(self):
-        rendered = m.render_rows(normalize([detail()]))
-        self.assertIn("### Documentation / Community", rendered)
-        self.assertIn("병합이 확인된 기여가 없습니다", rendered)
+    def test_logo_rows_keep_every_repo(self):
+        for count in range(1, 23):
+            repos = [{"name": f"o/r{i}", "stars": i} for i in range(count)]
+            placed = [repo["name"] for row in m.art.logo_rows(repos) for repo, _ in row]
+            self.assertEqual(sorted(placed), sorted(repo["name"] for repo in repos))
+
+    def test_unexpected_calendar_fails(self):
+        with self.assertRaises(RuntimeError):
+            m.art.parse_contributions("<html>changed</html>")
+
+    def test_asset_failure_preserves_readme(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "README.md"
+            original = m.START_MARKER + "known" + m.END_MARKER
+            path.write_text(original)
+            with patch.dict(os.environ, {"GITHUB_USERNAME": "JetProc", "README_PATH": str(path)}), \
+                 patch.object(m, "search_merged_pull_requests", return_value=[{}]), \
+                 patch.object(m, "load_pull_request_details", return_value=detail()), \
+                 patch.object(m, "fetch_bytes", side_effect=RuntimeError("down")):
+                with self.assertRaises(RuntimeError):
+                    m.main()
+            self.assertEqual(path.read_text(), original)
 
     def test_surrounding_readme_unchanged_and_idempotent(self):
         before = "INTRO\n" + m.START_MARKER + "\nold\n" + m.END_MARKER + "\nSKILLS\n2024.06–2026.01\n"
