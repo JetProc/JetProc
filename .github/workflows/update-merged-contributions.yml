@@ -21,7 +21,7 @@ jobs:
         env:
           GITHUB_USERNAME: ${{ github.repository_owner }}
           README_PATH: README.md
-          MAX_ITEMS: "12"
+          MAX_ITEMS: "60"
           FETCH_LIMIT: "60"
           EXCLUDED_OWNERS: JetProc,woowacourse,woowacourse-study,woowacourse-precourse
           EXCLUDED_REPOS: woowacourse-teams/2026-rilog,my-girin-log/girin-log-front

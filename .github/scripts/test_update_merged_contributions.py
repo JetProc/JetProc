@@ -83,6 +83,16 @@ class ContributionsTests(unittest.TestCase):
         newer["merged_at"] = "2026-02-01T00:00:00Z"
         self.assertEqual(normalize([older, newer], limit=1)[0]["url"], DOC_URL)
 
+    def test_same_repo_rows_stay_together(self):
+        first = detail("https://github.com/akan-team/akanjs/pull/16")
+        between = detail()
+        last = detail("https://github.com/akan-team/akanjs/pull/15")
+        first["merged_at"], between["merged_at"], last["merged_at"] = (
+            "2026-03-01T00:00:00Z", "2026-02-01T00:00:00Z", "2026-01-01T00:00:00Z")
+        rendered = m.render_rows(normalize([last, between, first]))
+        positions = [rendered.index(value["html_url"]) for value in (first, last, between)]
+        self.assertEqual(positions, sorted(positions))
+
     def test_empty_group_label_not_dropped(self):
         rendered = m.render_rows(normalize([detail()]))
         self.assertIn("### Documentation / Community", rendered)

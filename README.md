@@ -79,6 +79,16 @@
 
 | 저장소 | 기여 내용 | PR |
 |:---|:---|:---|
+| [pblsketch/ieumoffice](https://github.com/pblsketch/ieumoffice) | 스프레드시트 내부 링크 클릭 시 대상 셀이 선택되지 않는 문제 수정 | [#1175](https://github.com/pblsketch/ieumoffice/pull/1175) |
+| [chrisryugj/kordoc](https://github.com/chrisryugj/kordoc) | HWPX 생성 시 마크다운의 HTML 문자 참조가 그대로 출력되는 문제 수정 | [#483](https://github.com/chrisryugj/kordoc/pull/483) |
+| [chrisryugj/kordoc](https://github.com/chrisryugj/kordoc) | 엑셀 명단으로 양식을 채울 때 링크와 금액에 마크다운 기호가 섞이는 문제 수정 | [#482](https://github.com/chrisryugj/kordoc/pull/482) |
+| [chrisryugj/kordoc](https://github.com/chrisryugj/kordoc) | 양식을 다시 채울 때 천 단위 쉼표 뒤에 이전 금액이 남는 문제 수정 | [#480](https://github.com/chrisryugj/kordoc/pull/480) |
+| [hanyeol/model-compose](https://github.com/hanyeol/model-compose) | Qwen-VL, InternVL 모델 실행에 필요한 torchvision 설치 누락 수정 | [#202](https://github.com/hanyeol/model-compose/pull/202) |
+| [hanyeol/model-compose](https://github.com/hanyeol/model-compose) | FAISS 벡터 저장소의 설치 및 실행 오류 수정 | [#201](https://github.com/hanyeol/model-compose/pull/201) |
+| [hanyeol/model-compose](https://github.com/hanyeol/model-compose) | 모델 메모리 확보 대기가 예정보다 일찍 타임아웃되는 문제 수정 | [#200](https://github.com/hanyeol/model-compose/pull/200) |
+| [hanyeol/model-compose](https://github.com/hanyeol/model-compose) | HTTP 트리거와 콜백의 422 오류 및 쿼리 파라미터 처리 수정 | [#183](https://github.com/hanyeol/model-compose/pull/183) |
+| [hanyeol/model-compose](https://github.com/hanyeol/model-compose) | FFmpeg 버전별 옵션 차이로 인한 프레임 추출 실패 수정 | [#182](https://github.com/hanyeol/model-compose/pull/182) |
+| [radix-ui/primitives](https://github.com/radix-ui/primitives) | RovingFocusGroup에서 방향키 연속 입력 시 포커스가 잘못 이동하는 문제 수정 | [#4461](https://github.com/radix-ui/primitives/pull/4461) |
 | [toss/react-simplikit](https://github.com/toss/react-simplikit) | useLongPress의 unmount 이후 콜백 실행 방지 및 회귀 테스트 추가 | [#473](https://github.com/toss/react-simplikit/pull/473) |
 | [akan-team/akanjs](https://github.com/akan-team/akanjs) | 파일 미리보기 URL 경로 오류 수정 | [#16](https://github.com/akan-team/akanjs/pull/16) |
 | [akan-team/akanjs](https://github.com/akan-team/akanjs) | 무한 스크롤 중복 요청 수정 | [#15](https://github.com/akan-team/akanjs/pull/15) |
