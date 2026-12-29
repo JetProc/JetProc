@@ -31,14 +31,19 @@ def normalize(details, **kwargs):
 
 class ContributionsTests(unittest.TestCase):
     def test_catalog_categories_are_valid(self):
-        self.assertEqual({category for category, _ in m.CONTRIBUTIONS.values()}, {"code", "docs"})
+        self.assertEqual({category for category, _ in m.CONTRIBUTIONS.values()}, set(m.CATEGORIES))
 
-    def test_every_contribution_is_listed(self):
-        rendered = m.render_rows(normalize([detail(), detail(DOC_URL)]))
-        self.assertIn("PR 2개 모두 보기", rendered)
-        code, docs = (next(line for line in rendered.splitlines() if f"]({url})" in line) for url in (CODE_URL, DOC_URL))
-        self.assertNotIn("문서: ", code)
-        self.assertIn("문서: ", docs)
+    def test_contributions_follow_category_then_catalog_order(self):
+        urls = list(m.CONTRIBUTIONS)
+        rendered = m.render_rows(normalize([detail(url) for url in reversed(urls)], limit=60))
+        self.assertIn("<summary>See more</summary>", rendered)
+        expected = [url for category in m.CATEGORIES for url in urls if m.CONTRIBUTIONS[url][0] == category]
+        self.assertEqual(sorted(urls, key=lambda url: rendered.index(f'"{url}"')), expected)
+
+    def test_empty_category_is_hidden(self):
+        rendered = m.render_rows(normalize([detail(DOC_URL)]))
+        self.assertIn(">Docs<", rendered)
+        self.assertNotIn(">Web Libraries<", rendered)
 
     def test_open_pr_is_not_a_merged_contribution(self):
         self.assertEqual(normalize([detail(merged=False)]), [])
@@ -85,7 +90,7 @@ class ContributionsTests(unittest.TestCase):
         urls = [f"https://github.com/akan-team/akanjs/pull/{n}" for n in (15, 16)]
         rows = normalize([detail(url) for url in urls])
         self.assertEqual(m.render_rows(rows).count("<picture>"), 1)
-        self.assertEqual(m.group_by_repo(rows)[0]["categories"], ["code", "code"])
+        self.assertEqual(m.group_by_repo(rows)[0]["categories"], ["web", "web"])
 
     def test_logo_rows_keep_every_repo(self):
         for count in range(1, 23):
@@ -118,12 +123,10 @@ class ContributionsTests(unittest.TestCase):
         self.assertTrue(after.endswith("\nSKILLS\n2024.06–2026.01\n"))
         self.assertEqual(after, m.replace_marker_block(after, rendered))
 
-    def test_backslashes_and_markdown_are_literal(self):
-        escaped = m.escape_markdown("fix[isNumber] | \\1\nline")
-        text = m.replace_marker_block(m.START_MARKER + m.END_MARKER, escaped)
-        self.assertIn(escaped, text)
-        self.assertNotIn("\nline", escaped)
-        self.assertIn("\\|", escaped)
+    def test_summary_is_escaped_and_backslashes_are_literal(self):
+        with patch.dict(m.CONTRIBUTIONS, {CODE_URL: ("web", r"<b>fix</b> \1")}):
+            rendered = m.render_rows(normalize([detail()]))
+        self.assertIn(r"&lt;b&gt;fix&lt;/b&gt; \1", m.replace_marker_block(m.START_MARKER + m.END_MARKER, rendered))
 
     def test_bad_markers_fail_closed(self):
         samples = ["none", m.START_MARKER, m.END_MARKER + m.START_MARKER,

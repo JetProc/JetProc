@@ -19,8 +19,9 @@ GLYPHS = {
     "C": "01110 10001 10000 10000 10000 10001 01110",
 }
 # Column order and vertical offsets scatter a star-sorted row so it does not read as a ranking.
-FIRST_ROW = ((2, 0, 1, 3), (34, 4, 26, 52))
-OTHER_ROWS = ((3, 0, 4, 1, 2), (24, 2, 34, 6, 26))
+FIRST_ROW = ((2, 0, 1, 3), (18, 2, 13, 28))
+OTHER_ROWS = ((3, 0, 4, 1, 2), (13, 0, 18, 4, 13))
+ROW_WIDTHS = (165, 145)  # Logo image width in the first and later rows, on the 846px README column.
 INSET_LOGOS = {"lodash"}  # Square wordmarks that a circle would crop.
 
 
@@ -88,14 +89,17 @@ def _radius(stars: int) -> float:
 
 
 def row_height(row: list[tuple[dict, int]]) -> int:
-    return round(max(offset + 2 * _radius(repo["stars"]) for repo, offset in row) + 66)
+    return round(max(offset + 2 * _radius(repo["stars"]) for repo, offset in row) + 63)
+
+
+def display_name(full_name: str) -> str:
+    owner, name = full_name.split("/")
+    return owner if name == "primitives" else name  # Generic on its own; the owner is what people recognise.
 
 
 def repository_logo(repo: dict, offset: int, width: int, height: int, avatar: bytes, theme: str) -> str:
     c, r, cx = THEMES[theme], _radius(repo["stars"]), width / 2
-    cy, stars, name = offset + r + 2, format_stars(repo["stars"]), repo["name"].split("/")[1]
-    if name == "primitives":  # Generic name on its own; the owner is what people recognise.
-        name = repo["name"].split("/")[0]
+    cy, stars, name = offset + r + 2, format_stars(repo["stars"]), display_name(repo["name"])
     q, y = r * (.62 if repo["name"].split("/")[0] in INSET_LOGOS else 1), cy + r
     mime = "png" if avatar[:4] == b"\x89PNG" else "jpeg"
     body = [f'<clipPath id="c"><circle cx="{cx:g}" cy="{cy:.1f}" r="{r:.1f}"/></clipPath>',
@@ -107,8 +111,9 @@ def repository_logo(repo: dict, offset: int, width: int, height: int, avatar: by
             f'<text x="{cx:g}" y="{y + 41:.1f}" class="s" text-anchor="middle" fill="{c["mute"]}">★ {stars}</text>']
     for i, category in enumerate(repo["categories"]):
         x = cx + (i - (len(repo["categories"]) - 1) / 2) * 11
-        paint = f'fill="{c["accent"]}"' if category == "code" else f'fill="none" stroke="{c["accent"]}" stroke-width="1.4"'
+        paint = f'fill="{c["accent"]}"' if category != "docs" else f'fill="none" stroke="{c["accent"]}" stroke-width="1.4"'
         body.append(f'<circle cx="{x:.1f}" cy="{y + 55:.1f}" r="3.2" {paint}/>')
-    fit = 1.6 * width / max(len(name), 1)  # Largest font size that keeps the whole name inside the image.
+    # Largest font size that keeps the whole name inside the image; narrow letters count half.
+    fit = width / (.66 * sum(.5 if ch in "fijlrt.-" else 1 for ch in name))
     return svg(width, height, f'{repo["name"]}, 스타 {stars}, 병합된 PR {len(repo["categories"])}개', "".join(body),
                f".n{{font-size:{min(14, fit):.0f}px;font-weight:500}}.s{{font-size:12px}}@media(max-width:130px){{.n{{font-size:{min(24, fit):.0f}px}}.s{{font-size:19px}}}}")
