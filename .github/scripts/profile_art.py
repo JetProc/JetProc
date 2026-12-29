@@ -22,6 +22,7 @@ GLYPHS = {
 FIRST_ROW = ((2, 0, 1, 3), (18, 2, 13, 28))
 OTHER_ROWS = ((3, 0, 4, 1, 2), (13, 0, 18, 4, 13))
 ROW_WIDTHS = (165, 145)  # Logo image width in the first and later rows, on the 846px README column.
+LEGEND_WIDTH = 94
 INSET_LOGOS = {"lodash"}  # Square wordmarks that a circle would crop.
 
 
@@ -109,11 +110,16 @@ def repository_logo(repo: dict, offset: int, width: int, height: int, avatar: by
             f'<circle cx="{cx:g}" cy="{cy:.1f}" r="{r:.1f}" fill="none" stroke="{c["line"]}"/>',
             f'<text x="{cx:g}" y="{y + 22:.1f}" class="n" text-anchor="middle" fill="{c["fg"]}">{escape(name)}</text>',
             f'<text x="{cx:g}" y="{y + 41:.1f}" class="s" text-anchor="middle" fill="{c["mute"]}">★ {stars}</text>']
-    for i, category in enumerate(repo["categories"]):
-        x = cx + (i - (len(repo["categories"]) - 1) / 2) * 11
-        paint = f'fill="{c["accent"]}"' if category != "docs" else f'fill="none" stroke="{c["accent"]}" stroke-width="1.4"'
-        body.append(f'<circle cx="{x:.1f}" cy="{y + 55:.1f}" r="3.2" {paint}/>')
+    count = len(repo["categories"])
+    body += [f'<circle cx="{cx + (i - (count - 1) / 2) * 11:.1f}" cy="{y + 55:.1f}" r="3.2" fill="{c["accent"]}"/>' for i in range(count)]
     # Largest font size that keeps the whole name inside the image; narrow letters count half.
     fit = width / (.66 * sum(.5 if ch in "fijlrt.-" else 1 for ch in name))
     return svg(width, height, f'{repo["name"]}, 스타 {stars}, 병합된 PR {len(repo["categories"])}개', "".join(body),
                f".n{{font-size:{min(14, fit):.0f}px;font-weight:500}}.s{{font-size:12px}}@media(max-width:130px){{.n{{font-size:{min(24, fit):.0f}px}}.s{{font-size:19px}}}}")
+
+
+def dot_legend(theme: str) -> str:
+    """Explains the dots the way GitHub's own contribution graph explains its shades."""
+    c = THEMES[theme]
+    body = f'<circle cx="9" cy="12" r="3.2" fill="{c["accent"]}"/><text x="18" y="16" fill="{c["mute"]}">1 merged PR</text>'
+    return svg(LEGEND_WIDTH, 24, "점 하나는 병합된 PR 하나", body, "text{font-size:12px}")

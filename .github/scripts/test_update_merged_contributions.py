@@ -89,7 +89,9 @@ class ContributionsTests(unittest.TestCase):
     def test_same_repo_shares_one_logo(self):
         urls = [f"https://github.com/akan-team/akanjs/pull/{n}" for n in (15, 16)]
         rows = normalize([detail(url) for url in urls])
-        self.assertEqual(m.render_rows(rows).count("<picture>"), 1)
+        rendered = m.render_rows(rows)
+        self.assertEqual(rendered.count('srcset="assets/oss-akan-team-akanjs-dark.svg"'), 1)
+        self.assertIn('title="akanjs: 2 merged PRs"', rendered)
         self.assertEqual(m.group_by_repo(rows)[0]["categories"], ["web", "web"])
 
     def test_logo_rows_keep_every_repo(self):

@@ -222,10 +222,11 @@ def render_rows(rows: list[dict[str, Any]], username: str = "JetProc") -> str:
     for index, row in enumerate(art.logo_rows(repos)):
         width = f"{100 * art.ROW_WIDTHS[index > 0] / art.WIDTH:.1f}%"
         lines.append("".join(
-            f'<a href="{repo["url"]}/pulls?q=is%3Apr+is%3Amerged+author%3A{username}">'
+            f'<a href="{repo["url"]}/pulls?q=is%3Apr+is%3Amerged+author%3A{username}" title="{escape(art.display_name(repo["name"]))}: {len(repo["rows"])} merged PR{"s" if len(repo["rows"]) > 1 else ""}">'
             + picture("oss-" + asset_name(repo["name"]), f'{repo["name"]}, 스타 {art.format_stars(repo["stars"])}, 병합된 PR {len(repo["rows"])}개', width)
             + "</a>" for repo, _ in row))
-    return ('<p align="center">\n' + "<br>\n".join(lines) + "\n</p>\n\n<details>\n"
+    return ('<p align="center">\n' + "<br>\n".join(lines) + "<br>\n"
+            + picture("oss-legend", "점 하나는 병합된 PR 하나", str(art.LEGEND_WIDTH)) + "\n</p>\n\n<details>\n"
             "<summary>See more</summary>\n<br>\n\n" + render_table(rows) + "\n\n</details>")
 
 
@@ -256,6 +257,7 @@ def build_assets(rows: list[dict[str, Any]], username: str, assets: Path) -> dic
     """Return every generated SVG so nothing is written unless all of them could be drawn."""
     total, days = art.parse_contributions(fetch_bytes(f"https://github.com/users/{username}/contributions").decode("utf-8"))
     files = {assets / f"header-{theme}.svg": art.contribution_lettering(total, days, theme=theme, **PROFILE) for theme in art.THEMES}
+    files |= {assets / f"oss-legend-{theme}.svg": art.dot_legend(theme) for theme in art.THEMES}
     for index, row in enumerate(art.logo_rows(group_by_repo(rows))):
         height = art.row_height(row)
         for repo, offset in row:
