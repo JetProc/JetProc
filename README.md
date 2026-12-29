@@ -7,21 +7,6 @@
 
 <a href="https://www.rilog.kr/feeds"><img src="assets/rilog-card.svg" width="100%" alt="Rilog. 배움과 팀의 경험을 기록하고 공유하는 블로그 서비스. 2026.12 기준 누적 조회 17,412, 누적 방문자 5,401, MAU 3,015"></a>
 
-<details>
-<summary>한 일 더보기</summary>
-<br>
-
-- 프로필 분류 탐색 구현 [#419](https://github.com/woowacourse-teams/2026-rilog/pull/419)
-- 가입 직후 접근 제한 모달이 뜨는 문제 해결 [#546](https://github.com/woowacourse-teams/2026-rilog/pull/546)
-- 스크롤과 체류 시간을 나눈 읽기 계측 [#692](https://github.com/woowacourse-teams/2026-rilog/pull/692)
-- 프론트엔드 품질 게이트 병렬화 [#855](https://github.com/woowacourse-teams/2026-rilog/pull/855)
-- 오프라인 단말기 화면의 WebView JS 힙 92% 절감
-- 모니터링 MCP와 Slack 보고 에이전트 '로그리' 구축
-
-[저장소](https://github.com/woowacourse-teams/2026-rilog) / [내 PR 모두 보기](https://github.com/woowacourse-teams/2026-rilog/pulls?q=is%3Apr+author%3AJetProc)
-
-</details>
-
 ## Open Source
 
 <!-- merged-contributions:start -->
