@@ -1,0 +1,13 @@
+name: 꿀꿀커밋
+on:
+  schedule: [{ cron: '17 */3 * * *' }]
+  push: { paths: [pigs.yml, .github/workflows/kkulkkul.yml] }
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: kkulkkul
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ryusuye0n/kkulkkul-commit@main
