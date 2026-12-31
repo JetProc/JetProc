@@ -1,4 +1,4 @@
-{"version":1,"login":"JetProc","visible":{"card":true,"farm":false},"picked":["black","wild-boar","ghost","scholar","spotted","space"],"auto":["black","wild-boar","ghost","scholar","spotted","space"],"settings":{},"card":{"ability":{"stats":{"먹성":28,"꾸준함":49,"해결력":48,"협동심":50,"잡식성":63,"청소력":67},"overall":51,"best":"청소력","type":"청소부"},"name":"JetProc","pig":"basic"},
+{"version":1,"login":"JetProc","visible":{"card":false,"farm":true},"picked":["black","wild-boar","ghost","scholar","spotted","space"],"auto":["black","wild-boar","ghost","scholar","spotted","space"],"settings":{"card":"끄기","farm":"켜기"},"card":{"ability":{"stats":{"먹성":28,"꾸준함":49,"해결력":48,"협동심":50,"잡식성":63,"청소력":67},"overall":51,"best":"청소력","type":"청소부"},"name":"JetProc","pig":"basic"},
   "pigs": [
     ["basic",["2020-06-28",970,"산책",970,71]],
     ["black",["2026-03-10",20,"산책",717,71]],
