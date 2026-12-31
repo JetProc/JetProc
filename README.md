@@ -74,4 +74,7 @@
 </p>
 
 <!-- kkulkkul:start -->
+
+<p align="center"><a href="https://kkulkkul-commit.vercel.app/"><img src="kkulkkul/card.svg" width="300" alt="꿀꿀커밋 능력치 카드"></a></p>
+
 <!-- kkulkkul:end -->
