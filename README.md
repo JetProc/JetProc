@@ -72,3 +72,6 @@
   <kbd><a href="https://www.linkedin.com/in/soonjae-kwoun/"><img src="assets/icon-linkedin.svg" width="16" align="absmiddle" alt="LinkedIn"></a>&nbsp;<a href="https://www.linkedin.com/in/soonjae-kwoun/">soonjae&#8209;kwoun</a></kbd>
   <kbd><a href="https://www.rilog.kr/@jetproc"><img src="assets/icon-rilog.svg" width="16" align="absmiddle" alt="Blog"></a>&nbsp;<a href="https://www.rilog.kr/@jetproc">rilog.kr/@jetproc</a></kbd>
 </p>
+
+<!-- kkulkkul:start -->
+<!-- kkulkkul:end -->
